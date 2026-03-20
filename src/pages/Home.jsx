@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Categories, mockData } from "../assets/mockData";
 import HeroImage from "../images/hero.jpg";
 import InfoSection from "../components/InfoSection";
@@ -6,7 +7,6 @@ import CategorySection from "../components/CategorySection";
 import { useDispatch, useSelector } from "react-redux";
 import { setProducts } from "../redux/productSlice";
 import ProductCard from "../components/ProductCard";
-import Shop from "./Shop";
 import { motion } from "framer-motion";
 
 const Home = () => {
@@ -25,7 +25,7 @@ const Home = () => {
 
         <div className="container mx-auto py-4 flex flex-col md:flex-row gap-4">
 
-          {/* LEFT CATEGORY (Stagger Animation) */}
+          {/* LEFT CATEGORY */}
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -44,10 +44,15 @@ const Home = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ scale: 1.05 }}
-                  className="flex items-center text-sm font-medium cursor-pointer"
+                  className="text-sm font-medium cursor-pointer"
                 >
-                  <div className="w-2 h-2 border border-red-500 rounded-full mr-2"></div>
-                  {category}
+                  <Link 
+                    to={`/shop?category=${category}`}
+                    className="flex items-center w-full"
+                  >
+                    <div className="w-2 h-2 border border-red-500 rounded-full mr-2"></div>
+                    {category}
+                  </Link>
                 </motion.li>
               ))}
             </ul>
@@ -66,7 +71,6 @@ const Home = () => {
               className="h-full w-full object-cover hover:scale-105 transition duration-700"
             />
 
-            {/* TEXT ANIMATION */}
             <motion.div 
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -81,19 +85,21 @@ const Home = () => {
                 MILLIONS+ PRODUCTS
               </p>
 
-              <motion.button 
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-red-600 px-8 py-2 text-white mt-4 shadow-lg hover:bg-red-700"
-              >
-                SHOP NOW
-              </motion.button>
+              <Link to="/shop">
+                <motion.button 
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-red-600 px-8 py-2 text-white mt-4 shadow-lg hover:bg-red-700"
+                >
+                  SHOP NOW
+                </motion.button>
+              </Link>
             </motion.div>
 
           </motion.div>
         </div>
 
-        {/* Sections (fade in) */}
+        {/* Sections */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -131,8 +137,6 @@ const Home = () => {
         </div>
 
       </div>
-
-      <Shop />
 
     </div>
   );
